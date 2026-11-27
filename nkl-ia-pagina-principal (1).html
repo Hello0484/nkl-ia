@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NKL-IA</title>
+</head>
+<body style="margin:0;background:#000;">
+
+<div style="max-width:520px;margin:auto;font-family:sans-serif;">
+<div style="display:flex;justify-content:space-between;align-items:center;background:#0a0a0a;color:white;padding:12px 16px;border-radius:16px 16px 0 0;border:2px solid #a855f7;">
+<div style="display:flex;align-items:center;gap:10px;">
+<div style="width:52px;height:52px;border-radius:50%;background:#a855f7;display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid #ffcc00;">😁</div>
+<div><b style="font-size:18px;">NKL-IA</b><br><span style="font-size:11px;color:#ffcc00;">by nkl-oficial | nkl-studios | Lanzamiento 27 nov 3pm</span></div>
+</div>
+<div style="display:flex;gap:6px;">
+<button id="btn-form-nkl" style="background:#a855f7;color:white;border:none;padding:8px 10px;border-radius:10px;font-weight:bold;">🗳️</button>
+<button id="btn-modo-nkl" style="background:#a855f7;color:white;border:none;padding:8px 10px;border-radius:10px;font-weight:bold;">🌙</button>
+</div>
+</div>
+<div id="caja-nkl" style="background:#111;color:white;padding:12px;height:320px;overflow:auto;border-left:2px solid #a855f7;border-right:2px solid #a855f7;">
+<div style="background:#a855f7;padding:8px 12px;border-radius:12px;margin-bottom:8px;">😁 NKL-IA: Hola bro, soy NKL-IA. Creada 10 nov 11:27, lanzamiento 27 nov 3pm, patrocinio 30 nov en TikTok, app, sitio y otros sitios.</div>
+</div>
+<div style="display:flex;padding:10px;gap:6px;background:#1a1a1a;border:2px solid #a855f7;border-top:none;border-radius:0 0 16px 16px;">
+<input id="input-nkl" placeholder="Escribe aqui bro..." style="flex:1;padding:10px;border-radius:10px;border:none;">
+<button id="btn-nkl" style="background:#a855f7;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;">Enviar</button>
+</div>
+<div id="zona-descarga-nkl" style="display:none;gap:6px;margin-top:10px;">
+<button id="btn-descargar-nkl" style="flex:1;background:#ffcc00;border:none;padding:10px;border-radius:10px;font-weight:bold;">⬇ .html y Abrir Juego</button>
+<button id="btn-zip-nkl" style="flex:1;background:#00ff88;border:none;padding:10px;border-radius:10px;font-weight:bold;">📦 .zip</button>
+</div>
+<div style="display:flex;gap:6px;margin-top:6px;">
+<button id="btn-nuevo-nkl" style="flex:1;background:#00ff88;border:none;padding:10px;border-radius:10px;font-weight:bold;">+ Nuevo</button>
+<button id="btn-borrar-nkl" style="flex:1;background:#333;color:white;border:none;padding:10px;border-radius:10px;font-weight:bold;">🗑 Borrar todo</button>
+</div>
+
+<!-- FORM NKL - SOLO SE ABRE CON EL 🗳️ -->
+<div id="form-nkl" style="display:none;margin-top:10px;padding:20px;background:#0d0d0d;border:2px solid #a855f7;border-radius:20px;color:white;">
+<h2 style="color:#c084fc;text-align:center;margin:0;font-size:40px;">🗳️</h2>
+<p style="font-size:16px;font-weight:bold;text-align:center;margin:5px 0;">formulario nkl-sites.</p>
+<p style="font-size:14px;color:#ccc;text-align:center;">¿Quieres trabajar con nosotros? Mándanos un mensaje</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="6d6f6894-57f0-4aa0-998a-5a3d86d49614">
+<input type="text" name="name" required placeholder="Tu nombre" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;outline:none;box-sizing:border-box;">
+<input type="email" name="email" required placeholder="Tu correo" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;outline:none;box-sizing:border-box;">
+<textarea name="message" required placeholder="Tu mensaje para NKL..." style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;outline:none;height:100px;box-sizing:border-box;"></textarea>
+<p style="background:#a855f7;color:white;font-size:14px;padding:14px 12px;border-radius:15px;margin:12px 0;line-height:1.4;">este es el formulario está controlado por un niño que no se revelará nombre pero si años tiene 11 no se aceptan personas con más de 14 años</p>
+<button type="submit" style="width:100%;padding:13px;background:#a855f7;color:white;font-weight:bold;font-size:16px;border:none;border-radius:12px;cursor:pointer;">ENVIAR 🗳️</button>
+<button type="button" onclick="document.getElementById('form-nkl').style.display='none'" style="width:100%;padding:10px;background:#222;color:white;border:1px solid #a855f7;border-radius:12px;margin-top:8px;cursor:pointer;">Cerrar</button>
+</form>
+</div>
+
+</div><div id="ventana-nkl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+let puntos=0, modoOscuro=true, juegoCreado=false, htmlJuego='';
+let caja=document.getElementById('caja-nkl');
+function agregarNKL(t,yo){
+let d=document.createElement('div');
+d.style.cssText=yo?'background:#333;padding:8px 12px;border-radius:12px;margin-bottom:8px;text-align:right;':'background:#a855f7;padding:8px 12px;border-radius:12px;margin-bottom:8px;';
+d.textContent=(yo?'Tu: ':'😁 NKL-IA: ')+t;caja.appendChild(d);caja.scrollTop=caja.scrollHeight;
+}
+function cerrarVentana(){document.getElementById('ventana-nkl').innerHTML='';}
+function crearCerrar(texto){let b=document.createElement('button');b.textContent=texto;b.style.cssText='background:#ff3333;color:white;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;';b.addEventListener('click', cerrarVentana);return b;}
+function accionNKL(){agregarNKL('Si preguntas por mi creador fue nkl-oficial y el equipo de nkl-studios. Creacion 10 nov 11:27, lanzamiento 27 nov 3pm, patrocinio 30 nov en TikTok, app, sitio y otros sitios.',false);}
+function accionCodigo(){
+agregarNKL('Va bro, te llevo directo al codigo. Ya se abrio.',false);
+let v=document.getElementById('ventana-nkl');v.innerHTML='';
+let fondo=document.createElement('div');fondo.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:black;z-index:99999;padding:12px;box-sizing:border-box;overflow:auto;';
+let box=document.createElement('div');box.style.cssText='max-width:520px;margin:auto;background:#111;color:#00ff88;border:2px solid #00ff88;border-radius:16px;padding:14px;';
+let titulo=document.createElement('div');titulo.style.cssText='display:flex;justify-content:space-between;align-items:center;';
+let bTitulo=document.createElement('b');bTitulo.style.color='white';bTitulo.textContent='😁 CODIGO-IA - NKL-IA';
+titulo.appendChild(bTitulo);titulo.appendChild(crearCerrar('X Cerrar'));
+let sub=document.createElement('p');sub.style.color='#ffcc00';sub.style.fontSize='12px';sub.textContent='by nkl-oficial | nkl-studios | Creacion 10 nov 11:27 | Lanzamiento 27 nov 3pm | Patrocinio 30 nov TikTok';
+let pre=document.createElement('pre');pre.style.cssText='background:#000;padding:12px;border-radius:10px;overflow:auto;font-size:11px;white-space:pre-wrap;';
+pre.textContent="NKL-IA - by nkl-oficial y nkl-studios\nCreacion: 10 nov 11:27\nLanzamiento: 27 nov 3pm\nPatrocinio: 30 nov - TikTok, app, sitio y otros sitios\n\nfunction NKL_IA(mensaje){\n  if(mensaje == 'nkl') return 'Fuy creada por nkl-oficial';\n  return 'Hola bro, soy NKL-IA';\n}";
+let btnCopiar=document.createElement('button');btnCopiar.textContent='📋 Copiar Codigo';btnCopiar.style.cssText='background:#00ff88;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;';
+btnCopiar.addEventListener('click', function(){ try{navigator.clipboard.writeText(pre.textContent).then(function(){btnCopiar.textContent='✅ Copiado bro!';});}catch(e){btnCopiar.textContent='✅ Seleccionalo manual bro';} });
+box.appendChild(titulo);box.appendChild(sub);box.appendChild(pre);box.appendChild(btnCopiar);fondo.appendChild(box);v.appendChild(fondo);
+}
+function accionMusica(){
+agregarNKL('Abriendo musica...',false);
+let v=document.getElementById('ventana-nkl');v.innerHTML='';
+let box=document.createElement('div');box.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);width:300px;background:#1a1a2e;color:white;padding:14px;border:2px solid #a855f7;border-radius:12px;z-index:99999;text-align:center;';
+let t=document.createElement('b');t.textContent='🎵 MUSICA SIN COPYRIGHT';
+let audio=document.createElement('audio');audio.controls=true;audio.style.width='100%';audio.style.marginTop='10px';
+let src=document.createElement('source');src.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';src.type='audio/mpeg';audio.appendChild(src);
+let cerrar=document.createElement('button');cerrar.textContent='Cerrar';cerrar.style.cssText='background:#a855f7;color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;margin-top:10px;';cerrar.addEventListener('click', cerrarVentana);
+box.appendChild(t);box.appendChild(audio);box.appendChild(cerrar);v.appendChild(box);
+}
+function accionPermisos(){
+agregarNKL('Listo bro. Permisos activados.',false);
+let v=document.getElementById('ventana-nkl');v.innerHTML='';
+let box=document.createElement('div');box.style.cssText='position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#ffcc00;color:black;padding:14px 20px;border-radius:12px;font-weight:bold;z-index:99999;text-align:center;width:300px;';
+box.textContent='✅ PERMISOS OFICIAL - Ya puedes editar y queda GLOBAL';
+let cerrar=document.createElement('button');cerrar.textContent='Cerrar';cerrar.style.cssText='background:black;color:white;border:none;padding:6px 12px;border-radius:8px;margin-top:8px;';cerrar.addEventListener('click', cerrarVentana);
+box.appendChild(document.createElement('br'));box.appendChild(cerrar);v.appendChild(box);
+}
+function crearJuego(){
+htmlJuego='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Juego NKL</title></head><body style="background:#111;color:white;font-family:sans-serif;text-align:center;padding:20px;"><h1 style="color:#a855f7;">😁 MINI JUEGO NKL</h1><p>by nkl-oficial | nkl-studios | Lanzamiento 27 nov 3pm | Patrocinio 30 nov TikTok</p><h2 id="pts">Puntos: 0</h2><button id="btn" style="background:#a855f7;color:white;border:none;padding:20px 30px;font-size:20px;border-radius:16px;font-weight:bold;">DALE CLICK!</button><script>let p=0;document.getElementById("btn").onclick=function(){p++;document.getElementById("pts").textContent="Puntos: "+p;}<\/script></body></html>';
+juegoCreado=true;document.getElementById('zona-descarga-nkl').style.display='flex';
+agregarNKL('Va bro, ya te cree el mini juego. Abajo ya te salieron los botones para descargarlo en .html y en .zip',false);
+let v=document.getElementById('ventana-nkl');v.innerHTML='';
+let box=document.createElement('div');box.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;color:white;padding:16px;border:2px solid #a855f7;border-radius:16px;z-index:99999;text-align:center;width:260px;';
+let t=document.createElement('b');t.textContent='😁 MINI JUEGO NKL';
+let p=document.createElement('p');p.textContent='Puntos: 0';
+let btn=document.createElement('button');btn.textContent='DALE CLICK!';btn.style.cssText='background:#a855f7;color:white;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;';
+btn.addEventListener('click', function(){puntos++;p.textContent='Puntos: '+puntos;});
+let cerrar=document.createElement('button');cerrar.textContent='Cerrar';cerrar.style.cssText='background:#333;color:white;border:none;padding:6px 12px;border-radius:8px;margin-top:10px;';cerrar.addEventListener('click', cerrarVentana);
+box.appendChild(t);box.appendChild(p);box.appendChild(btn);box.appendChild(document.createElement('br'));box.appendChild(cerrar);v.appendChild(box);
+}
+function esMate(t){let limpio=t.replace(/dime|cuanto es|cuanto|calcula|resuelve|\\?|=/gi,'').trim().replace(/x/g,'*').replace(/por/g,'*');if(/^[0-9\\+\\-\\*\\/\\(\\)\\.\\s]+$/.test(limpio)&&/[0-9]/.test(limpio)&&/[\\+\\-\\*\\/]/.test(limpio)){try{let r=Function('return '+limpio)();return[limpio,r];}catch(e){return null;}}return null;}
+function enviarNKL(){
+let inp=document.getElementById('input-nkl');let original=inp.value.trim();if(!original)return;
+let t=original.toLowerCase();agregarNKL(original,true);inp.value='';
+if(t.includes('codigo')){accionCodigo();return;}
+if(t.includes('musica') || t.includes('music')){accionMusica();return;}
+if(t.includes('permisos')){accionPermisos();return;}
+if(t.includes('juego') || t.includes('html')){crearJuego();return;}
+if(t.includes('nkl')){accionNKL();return;}
+if(esMate(t)){let m=esMate(t);agregarNKL(m[0]+' = '+m[1]+' bro, facilito.',false);return;}
+if(t.includes('hola')||t.includes('que onda')){agregarNKL('Hola bro! Que chido que me hablas 😁 que quieres que hagamos hoy?',false);return;}
+if(t.includes('chiste')){agregarNKL('Te va uno bro 😁: Que le dice un bit a otro bit? Nos vemos en el bus. Quieres otro?',false);return;}
+if(t.includes('gracias')){agregarNKL('De nada bro 😁, para eso estoy.',false);return;}
+agregarNKL('Va bro 😁, no te entendi bien, pero dime: quieres un chiste, un mini juego, una cuenta de mate o una pagina?',false);
+}
+document.getElementById('btn-nkl').addEventListener('click', enviarNKL);
+document.getElementById('input-nkl').addEventListener('keydown',function(e){if(e.key==='Enter'){enviarNKL();}});
+// BOTON MODO - SOLO CAMBIA OSCURO / CLARO, YA NO TOCA EL FORM
+document.getElementById('btn-modo-nkl').addEventListener('click',function(){modoOscuro=!modoOscuro;if(modoOscuro){caja.style.background='#111';caja.style.color='white';this.textContent='🌙';}else{caja.style.background='white';caja.style.color='black';this.textContent='☀️';}});
+// BOTON FORM - SOLO ABRE / CIERRA EL FORM
+document.getElementById('btn-form-nkl').addEventListener('click',function(){let f=document.getElementById('form-nkl');if(f.style.display==='block'){f.style.display='none';}else{f.style.display='block';f.scrollIntoView({behavior:'smooth'});}});
+document.getElementById('btn-nuevo-nkl').addEventListener('click',function(){caja.innerHTML='';juegoCreado=false;document.getElementById('zona-descarga-nkl').style.display='none';agregarNKL('Nuevo chat bro, empezamos de cero. Soy NKL-IA de nkl-studios.',false);});
+document.getElementById('btn-borrar-nkl').addEventListener('click',function(){juegoCreado=false;document.getElementById('zona-descarga-nkl').style.display='none';caja.innerHTML='';agregarNKL('Todo borrado bro, empezamos de nuevo.',false);});
+document.getElementById('btn-descargar-nkl').addEventListener('click',function(){if(!juegoCreado){agregarNKL('Bro, primero pideme un mini juego, todavia no hay nada para descargar.',false);return;}let blob=new Blob([htmlJuego],{type:'text/html'});let url=URL.createObjectURL(blob);window.open(url,'_blank');let a=document.createElement('a');a.href=url;a.download='mini-juego-nkl.html';a.click();agregarNKL('Listo bro, ya se abrio tu juego y se descargo en .html',false);});
+document.getElementById('btn-zip-nkl').addEventListener('click',function(){if(!juegoCreado){agregarNKL('Bro, primero pideme un mini juego.',false);return;}let zip=new JSZip();zip.file('mini-juego-nkl.html',htmlJuego);zip.file('README.txt','Mini Juego NKL - by nkl-oficial y nkl-studios - Lanzamiento 27 nov 3pm - Patrocinio 30 nov TikTok');zip.generateAsync({type:'blob'}).then(function(content){let a=document.createElement('a');a.href=URL.createObjectURL(content);a.download='mini-juego-nkl.zip';a.click();agregarNKL('Listo bro, ya se descargo tu juego en .zip',false);});});
+})();
+</script>
+
+</body>
+</html>
